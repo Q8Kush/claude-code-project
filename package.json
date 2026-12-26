@@ -1,0 +1,42 @@
+{
+  "name": "zol-jockey",
+  "version": "1.0.0",
+  "description": "زول جوكي — منصة مشاوير الركشات في السودان",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "migrate": "node server/migrate.js",
+    "seed:demo": "node scripts/seed-demo.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "vendor": "node scripts/vendor.js",
+    "backup": "bash scripts/backup.sh",
+    "geo:tiles": "node scripts/geo/tiles.js",
+    "test:e2e": "node test/e2e/run.mjs",
+    "load": "node --test --test-reporter=spec test/load.mjs",
+    "restore": "bash scripts/restore.sh",
+    "check-books": "node scripts/check-books.js"
+  },
+  "dependencies": {
+    "bidi-js": "^1.1.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/cairo": "^0.4.2",
+    "@fontsource-variable/cairo": "^6.0.0",
+    "@mapbox/mapbox-gl-rtl-text": "^0.3.0",
+    "geojson-vt": "^5.0.4",
+    "htm": "^3.1.1",
+    "maplibre-gl": "^5.24.2",
+    "three": "^0.188.0",
+    "vt-pbf": "^3.1.3"
+  }
+}

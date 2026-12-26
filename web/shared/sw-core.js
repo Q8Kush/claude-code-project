@@ -1,0 +1,11 @@
+// Shared service worker: the app opens on a weak network, map tiles are kept, and pushes are shown. API answers are never cached.
+const V = 'jk-v1', TILES = 'jk-tiles-v1'; const APP = self.registration.scope.replace(/\/$/, '').split('/').pop();
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll([`/${APP}/`, '/shared/base.css', '/shared/ui.js', '/shared/map.js', '/shared/logo.js', '/vendor/preact.js', '/fonts/cairo-arabic.woff2', '/fonts/cairo-latin.woff2']).catch(() => {}))); self.skipWaiting(); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('jk-') && x !== V && x !== TILES).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
+  if (u.pathname.startsWith('/tiles/')) { e.respondWith(caches.open(TILES).then(async (c) => { const hit = await c.match(e.request); if (hit) return hit; const r = await fetch(e.request); if (r.status === 200) { c.put(e.request, r.clone()); c.keys().then((k) => { if (k.length > 1500) c.delete(k[0]); }); } return r; })); return; }
+  e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const x = r.clone(); caches.open(V).then((c) => c.put(e.request, x)); } return r; }).catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || (e.request.mode === 'navigate' ? caches.match(`/${APP}/`) : Response.error())));
+});
+self.addEventListener('push', (e) => { let d = {}; try { d = e.data.json(); } catch { /* empty push */ } e.waitUntil(self.registration.showNotification(d.title || 'Zol Jockey', { body: d.body || '', icon: `/brand/${APP}-192.png`, badge: '/brand/badge.png', tag: d.kind === 'offer' ? 'offer' : d.kind + (d.data?.trip_id || ''), renotify: true, requireInteraction: d.kind === 'offer', vibrate: d.kind === 'offer' ? [400, 150, 400, 150, 400] : [150], data: d.data || {} })); });
+self.addEventListener('notificationclick', (e) => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => { const c = l.find((x) => x.url.includes(`/${APP}/`)); return c ? c.focus() : self.clients.openWindow(`/${APP}/`); })); });

@@ -1,0 +1,31 @@
+{
+ "name": "زول جوكي — السائق",
+ "short_name": "جوكي السائق",
+ "description": "استقبل مشاويرك وتابع دخلك",
+ "start_url": "/driver/",
+ "scope": "/driver/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "ar",
+ "dir": "rtl",
+ "background_color": "#14161F",
+ "theme_color": "#0E7A43",
+ "icons": [
+  {
+   "src": "/brand/driver-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/brand/driver-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/brand/driver-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

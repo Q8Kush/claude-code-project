@@ -1,0 +1,31 @@
+{
+ "name": "Zol Jockey — مشوارك بالركشة",
+ "short_name": "زول جوكي",
+ "description": "اطلب ركشة في دقيقة وبسعر معروف",
+ "start_url": "/passenger/",
+ "scope": "/passenger/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "ar",
+ "dir": "rtl",
+ "background_color": "#14161F",
+ "theme_color": "#FFC21A",
+ "icons": [
+  {
+   "src": "/brand/passenger-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/brand/passenger-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/brand/passenger-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
