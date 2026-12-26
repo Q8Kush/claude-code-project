@@ -1,0 +1,14 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/javascript-node:22
+    command: sleep infinity
+    volumes: ["..:/workspaces/claude-code-project"]
+    environment: { APP_ENV: development, DEMO_MODE: "true", OTP_PROVIDER: console, SECURE_COOKIES: "false", PORT: "8080", DATABASE_URL: "postgres://jockey:jockey@db:5432/jockey" }
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: jockey, POSTGRES_PASSWORD: jockey, POSTGRES_DB: jockey }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U jockey"], interval: 3s, retries: 30 }
+volumes: { db: {} }
