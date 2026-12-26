@@ -33,6 +33,7 @@ DEMO_MODE=true OTP_PROVIDER=console npm start
 | [docs/status-report.md](docs/status-report.md) | **المكتمل والناقص بصراحة** |
 | [docs/decisions-legal-costs.md](docs/decisions-legal-costs.md) | القرارات المعلقة، المراجعة القانونية، التكلفة |
 | [docs/architecture.md](docs/architecture.md) | المطورين |
+| [docs/oracle-cloud.md](docs/oracle-cloud.md) | **التشغيل على سيرفر Oracle المجاني خطوة بخطوة** |
 | [docs/deployment.md](docs/deployment.md) · [docs/backup-recovery.md](docs/backup-recovery.md) | النشر · النسخ الاحتياطي |
 | [docs/testing.md](docs/testing.md) | الاختبارات الآلية واليدوية |
 

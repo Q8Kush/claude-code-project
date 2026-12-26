@@ -1,0 +1,30 @@
+# Everything on one small server: database, application and automatic HTTPS. Settings live in .env, written by setup.sh.
+name: zol-jockey
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: jockey, POSTGRES_PASSWORD: "${DB_PASSWORD:?run setup.sh first}", POSTGRES_DB: jockey }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U jockey"], interval: 5s, retries: 30 }
+  app:
+    image: ${APP_IMAGE:-zol-jockey:local}
+    build: { context: ../.. }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      APP_ENV: ${APP_ENV:-staging}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      APP_SECRET: ${APP_SECRET:?run setup.sh first}
+      DATABASE_URL: postgres://jockey:${DB_PASSWORD}@db:5432/jockey
+      PUBLIC_URL: https://${SITE:?run setup.sh first}
+      TRUST_PROXY: "1"
+    volumes: [files:/data]
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment: { SITE: "${SITE}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+volumes: { db: {}, files: {}, caddy: {} }

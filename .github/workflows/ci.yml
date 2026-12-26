@@ -26,3 +26,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t zol-jockey .
+  oracle-installer: # the real one-command installer on a fresh Arm Ubuntu server, like Oracle's free one
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start without Docker, as on a new server
+        run: |
+          sudo systemctl stop docker docker.socket containerd || true
+          sudo apt-get purge -yq $(dpkg-query -W -f '${Package}\n' | grep -E '^(docker|containerd|moby)') || true
+          sudo rm -rf /var/lib/docker /usr/libexec/docker /usr/local/lib/docker; hash -r; ! command -v docker
+          sudo git config --system --add safe.directory '*'
+      - name: Install
+        run: cat deploy/oracle/setup.sh | sudo DOMAIN=localhost REPO="$GITHUB_WORKSPACE" bash
+      - name: Check
+        run: |
+          curl -ksf --retry 10 --retry-all-errors https://localhost/api/health
+          curl -ksf -H 'x-jockey: 1' -H 'content-type: application/json' -d '{"email":"owner@jockey.demo","password":"Jockey@2026"}' https://localhost/api/admin/login
+          sudo bash /opt/zol-jockey/deploy/oracle/backup.sh
+          sudo iptables -S INPUT | grep -c 'dport \(80\|443\) -j ACCEPT'
+          sudo docker stats --no-stream; free -m
+      - name: Run it again (update)
+        run: cat deploy/oracle/setup.sh | sudo DOMAIN=localhost REPO="$GITHUB_WORKSPACE" bash | tail -2
