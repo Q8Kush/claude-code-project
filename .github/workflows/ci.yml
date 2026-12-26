@@ -48,3 +48,12 @@ jobs:
           sudo docker stats --no-stream; free -m
       - name: Run it again (update)
         run: cat deploy/oracle/setup.sh | sudo DOMAIN=localhost REPO="$GITHUB_WORKSPACE" bash | tail -2
+  codespace: # the "open in GitHub Codespaces" demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes @devcontainers/cli up --workspace-folder .
+      - run: |
+          npx --yes @devcontainers/cli exec --workspace-folder . curl -sf --retry 10 --retry-all-errors http://localhost:8080/api/health
+          npx --yes @devcontainers/cli exec --workspace-folder . curl -sf -H 'x-jockey: 1' -H 'content-type: application/json' -d '{"email":"owner@jockey.demo","password":"Jockey@2026"}' http://localhost:8080/api/admin/login

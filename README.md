@@ -2,6 +2,9 @@
 
 منصة مشاوير ركشات لعطبرة والخرطوم: تطبيق العميل، تطبيق السائق، لوحة الإدارة، ومكتب ذكي ثلاثي الأبعاد، على سيرفر واحد.
 
+## تجربة سريعة بدون تركيب
+[افتحه في GitHub Codespaces](https://codespaces.new/Q8Kush/claude-code-project?quickstart=1) ← Create codespace، وانتظر كم دقيقة، وبعدها من تبويب **Ports** افتح رابط 8080. الرابط مؤقت وبيقيف مع الـ codespace.
+
 ## التشغيل على جهازك
 **بالأسهل (Docker):** `docker compose up --build` ثم افتح http://localhost:8080
 

@@ -1,0 +1,9 @@
+{
+  "name": "Zol Jockey demo",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "hostRequirements": { "cpus": 2 },
+  "postStartCommand": "docker compose up -d --build --wait",
+  "forwardPorts": [8080],
+  "portsAttributes": { "8080": { "label": "Zol Jockey", "onAutoForward": "openBrowser" } }
+}
